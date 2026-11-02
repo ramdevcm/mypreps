@@ -1,0 +1,367 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>MSK: Operating It Well - myprep</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon.svg">
+        <link rel="shortcut icon" href="../../favicon.png">
+        <link rel="stylesheet" href="../../css/variables.css">
+        <link rel="stylesheet" href="../../css/general.css">
+        <link rel="stylesheet" href="../../css/chrome.css">
+        <link rel="stylesheet" href="../../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../../highlight.css">
+        <link rel="stylesheet" href="../../tomorrow-night.css">
+        <link rel="stylesheet" href="../../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('light')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded affix "><li class="part-title">Overview</li><li class="chapter-item expanded "><a href="../../overview.html"><strong aria-hidden="true">1.</strong> Introduction</a></li><li class="chapter-item expanded "><a href="../../contributors.html"><strong aria-hidden="true">2.</strong> Contributors</a></li><li class="chapter-item expanded affix "><li class="part-title">Let's get started</li><li class="chapter-item expanded "><a href="../../os/os.html"><strong aria-hidden="true">3.</strong> OPERATING SYSTEM</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../os/kernel/kernel.html"><strong aria-hidden="true">3.1.</strong> Kernel</a></li><li class="chapter-item expanded "><a href="../../os/syscalls/syscalls.html"><strong aria-hidden="true">3.2.</strong> System Calls</a></li><li class="chapter-item expanded "><a href="../../os/program_process/programprocess.html"><strong aria-hidden="true">3.3.</strong> Program vs Process</a></li><li class="chapter-item expanded "><a href="../../os/threads/threads.html"><strong aria-hidden="true">3.4.</strong> Threads</a></li></ol></li><li class="chapter-item expanded "><a href="../../linux/linux.html"><strong aria-hidden="true">4.</strong> Linux</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../linux/booting/booting.html"><strong aria-hidden="true">4.1.</strong> Booting Process</a></li><li class="chapter-item expanded "><a href="../../linux/networking/networking.html"><strong aria-hidden="true">4.2.</strong> Networking</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../linux/networking/osi/osi.html"><strong aria-hidden="true">4.2.1.</strong> OSI Model</a></li><li class="chapter-item expanded "><a href="../../linux/networking/dns/dns.html"><strong aria-hidden="true">4.2.2.</strong> DNS</a></li><li class="chapter-item expanded "><a href="../../linux/networking/udp/udp.html"><strong aria-hidden="true">4.2.3.</strong> UDP</a></li><li class="chapter-item expanded "><a href="../../linux/networking/tcp/tcp.html"><strong aria-hidden="true">4.2.4.</strong> TCP</a></li><li class="chapter-item expanded "><a href="../../linux/networking/http/http.html"><strong aria-hidden="true">4.2.5.</strong> HTTP(TLS,SSL,HTTPS)</a></li><li class="chapter-item expanded "><a href="../../linux/networking/ip/ip.html"><strong aria-hidden="true">4.2.6.</strong> IPv4 vs IPv6</a></li><li class="chapter-item expanded "><a href="../../linux/networking/icmp/icmp.html"><strong aria-hidden="true">4.2.7.</strong> ICMP</a></li><li class="chapter-item expanded "><a href="../../linux/networking/troubleshooting/troubleshooting.html"><strong aria-hidden="true">4.2.8.</strong> Troubleshooting</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../linux/networking/troubleshooting/ping/ping.html"><strong aria-hidden="true">4.2.8.1.</strong> ping</a></li><li class="chapter-item expanded "><a href="../../linux/networking/troubleshooting/traceroute/traceroute.html"><strong aria-hidden="true">4.2.8.2.</strong> traceroute</a></li></ol></li></ol></li></ol></li><li class="chapter-item expanded "><li class="part-title">Intermediate</li><li class="chapter-item expanded "><a href="../../sre/sre.html"><strong aria-hidden="true">5.</strong> SRE</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../sre/tools/tools.html"><strong aria-hidden="true">5.1.</strong> Tools</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../sre/tools/virtualization/virtualization.html"><strong aria-hidden="true">5.1.1.</strong> Virtualization</a></li></ol></li></ol></li><li class="chapter-item expanded "><a href="../../kubernetes/k8s.html"><strong aria-hidden="true">6.</strong> Kubernetes🕸️</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../kubernetes/interviews/architecture.html"><strong aria-hidden="true">6.1.</strong> Architecture</a></li><li class="chapter-item expanded "><a href="../../kubernetes/interviews/kube-proxy.html"><strong aria-hidden="true">6.2.</strong> Kube-Proxy</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../kubernetes/interviews/service-coms.html"><strong aria-hidden="true">6.2.1.</strong> Service - Service Communication</a></li><li class="chapter-item expanded "><a href="../../kubernetes/interviews/admission-controllers.html"><strong aria-hidden="true">6.2.2.</strong> Admission Controllers</a></li></ol></li></ol></li><li class="chapter-item expanded "><a href="../../aws/aws.html"><strong aria-hidden="true">7.</strong> AWS☁️</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../aws/s3/s3.html"><strong aria-hidden="true">7.1.</strong> S3: How Data Is Stored</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../aws/s3/s3-internals.html"><strong aria-hidden="true">7.1.1.</strong> S3 Architecture Deep Dive</a></li><li class="chapter-item expanded "><a href="../../aws/s3/s3-architect.html"><strong aria-hidden="true">7.1.2.</strong> S3 Architect Takeaways</a></li></ol></li><li class="chapter-item expanded "><a href="../../aws/aurora/rds-vs-aurora.html"><strong aria-hidden="true">7.2.</strong> RDS vs Aurora</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../aws/aurora/aurora-storage.html"><strong aria-hidden="true">7.2.1.</strong> Aurora Storage Layer</a></li><li class="chapter-item expanded "><a href="../../aws/aurora/aurora-quorum.html"><strong aria-hidden="true">7.2.2.</strong> Aurora Quorum (6/4/3)</a></li><li class="chapter-item expanded "><a href="../../aws/aurora/aurora-global.html"><strong aria-hidden="true">7.2.3.</strong> Aurora Global Database</a></li><li class="chapter-item expanded "><a href="../../aws/aurora/aurora-rto-rpo.html"><strong aria-hidden="true">7.2.4.</strong> Aurora RTO & RPO</a></li></ol></li><li class="chapter-item expanded "><a href="../../aws/msk/msk.html"><strong aria-hidden="true">7.3.</strong> MSK: Managed Kafka</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../aws/msk/msk-internals.html"><strong aria-hidden="true">7.3.1.</strong> MSK Internals</a></li><li class="chapter-item expanded "><a href="../../aws/msk/msk-operations.html" class="active"><strong aria-hidden="true">7.3.2.</strong> MSK: Operating It Well</a></li></ol></li></ol></li><li class="chapter-item expanded "><a href="../../CICD/CICD.html"><strong aria-hidden="true">8.</strong> TEST</a></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle"></div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">myprep</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/ramdevcm/mypreps" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="msk-operating-it-well"><a class="header" href="#msk-operating-it-well">MSK: Operating It Well</a></h1>
+<blockquote>
+<p>🧒 AWS keeps the library building standing. <strong>You</strong> must make sure the shelves don't overflow, readers keep up, the doors let the right kids in, and somebody notices when a notebook stops being copied.</p>
+</blockquote>
+<h2 id="1-capacity-and-sizing"><a class="header" href="#1-capacity-and-sizing">1. Capacity and sizing</a></h2>
+<ul>
+<li><strong>Size for network and partitions, not just CPU.</strong>
+<ul>
+<li>Each broker has a network throughput ceiling that depends on its instance type.</li>
+<li>Replication multiplies traffic: with RF=3, every 1 MB/s written turns into about 2 MB/s of follower traffic.</li>
+</ul>
+</li>
+<li><strong>Partition limits per broker:</strong> there's a recommended maximum per instance size (for example about 1000 on <code>kafka.m5.large</code>, more on larger sizes).
+<ul>
+<li>Count <em>replicas</em>: partitions × RF ÷ brokers.</li>
+<li>Creating per-environment copies of topics grows this quickly.</li>
+</ul>
+</li>
+<li><strong>Broker count:</strong> use a multiple of the AZ count (3, 6, 9…) so replicas spread evenly.</li>
+<li><strong>CPU:</strong> keep <code>CpuUser + CpuSystem</code> below about <strong>60%</strong>. Maintenance moves load onto the brokers that stay up.</li>
+</ul>
+<h2 id="2-storage-the-1-outage-cause"><a class="header" href="#2-storage-the-1-outage-cause">2. Storage (the #1 outage cause)</a></h2>
+<ul>
+<li>A <strong>full disk makes the broker go offline</strong>.</li>
+<li>MSK EBS storage can <strong>grow but never shrink</strong>. Enable <strong>storage auto-scaling</strong>, and alert at about 70% of <code>KafkaDataLogsDiskUsed</code>.</li>
+<li>Control usage with <code>retention.ms</code> / <code>retention.bytes</code> on each topic, or tiered storage.</li>
+<li>Express brokers remove most disk management.</li>
+</ul>
+<h2 id="3-topic-defaults-to-set-cluster-configuration"><a class="header" href="#3-topic-defaults-to-set-cluster-configuration">3. Topic defaults to set (cluster configuration)</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Setting</th><th>Recommended</th><th>Why</th></tr></thead><tbody>
+<tr><td><code>default.replication.factor</code></td><td>3</td><td>One copy per AZ</td></tr>
+<tr><td><code>min.insync.replicas</code></td><td>2</td><td>Survive 1 broker down with <code>acks=all</code></td></tr>
+<tr><td><code>auto.create.topics.enable</code></td><td><strong>false</strong></td><td>A typo creates a junk topic with default settings</td></tr>
+<tr><td><code>unclean.leader.election.enable</code></td><td>false</td><td>Never trade data for availability</td></tr>
+<tr><td><code>num.partitions</code></td><td>Choose deliberately</td><td>Can increase later, never decrease</td></tr>
+<tr><td><code>delete.topic.enable</code></td><td>true</td><td>So cleanup actually works</td></tr>
+</tbody></table>
+</div>
+<p>Changing a cluster configuration on MSK triggers a <strong>rolling restart</strong> of the brokers.</p>
+<h2 id="4-producer-settings"><a class="header" href="#4-producer-settings">4. Producer settings</a></h2>
+<ul>
+<li><code>acks=all</code> and <code>enable.idempotence=true</code> (default on in Kafka clients 3.0+). Idempotence prevents duplicates when a send is retried.</li>
+<li>Retries plus <code>delivery.timeout.ms</code> so the client rides through leader changes during patching.</li>
+<li>Batching: <code>linger.ms</code> 5–20 ms, <code>compression.type=lz4</code> or <code>zstd</code>. That means less network and less disk.</li>
+<li><strong>Pick keys carefully:</strong> one very busy key creates one <strong>hot partition</strong> that you can't scale out of.</li>
+</ul>
+<h2 id="5-consumer-settings"><a class="header" href="#5-consumer-settings">5. Consumer settings</a></h2>
+<ul>
+<li><strong>Idempotent processing.</strong> Delivery is at-least-once, so duplicates <strong>will</strong> happen.</li>
+<li>Commit offsets <strong>after</strong> processing, not before.</li>
+<li><code>max.poll.interval.ms</code>: if handling one poll's batch takes longer, the consumer is thrown out of the group, which causes a <strong>rebalance storm</strong>. Lower <code>max.poll.records</code> or speed up handling.</li>
+<li>Use the <code>cooperative-sticky</code> assignor to reduce rebalance pauses.</li>
+<li>Number of consumers ≤ number of partitions. Extra consumers sit idle.</li>
+<li>Have a plan for messages that keep failing: a <strong>dead-letter topic</strong> with retries, so one bad message doesn't block the partition.</li>
+</ul>
+<h2 id="6-networking-and-auth"><a class="header" href="#6-networking-and-auth">6. Networking and auth</a></h2>
+<p><img src="./msk-networking.svg" alt="Clients must reach every broker" /></p>
+<ul>
+<li>The client calls the <strong>bootstrap</strong> address, gets the full broker list, and then connects <strong>directly to each broker</strong>. Security groups, NACLs, peering and Transit Gateway routes must allow <strong>every</strong> broker.</li>
+<li>If only some brokers are reachable, you get intermittent timeouts that look random.</li>
+</ul>
+<div class="table-wrapper"><table><thead><tr><th>Auth</th><th>Port</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Plaintext</td><td>9092</td><td>Avoid</td></tr>
+<tr><td>TLS</td><td>9094</td><td>Encryption in transit; mTLS uses ACM Private CA</td></tr>
+<tr><td>SASL/SCRAM</td><td>9096</td><td>Username/password kept in Secrets Manager (KMS-encrypted)</td></tr>
+<tr><td>IAM</td><td>9098</td><td>Kafka actions in IAM policies; needs the <code>aws-msk-iam-auth</code> library</td></tr>
+</tbody></table>
+</div>
+<ul>
+<li>Encryption at rest with KMS is always on.</li>
+<li>With IAM auth, permissions are Kafka actions on cluster, topic and group ARNs, such as <code>kafka-cluster:WriteData</code> and <code>ReadData</code>. <strong>Group permissions are needed too.</strong></li>
+<li>Public access and multi-VPC connectivity are opt-in features with their own ports and bootstrap addresses.</li>
+</ul>
+<h2 id="7-maintenance-and-upgrades"><a class="header" href="#7-maintenance-and-upgrades">7. Maintenance and upgrades</a></h2>
+<ul>
+<li>AWS patches <strong>one broker at a time</strong>. Leaders move, and clients see <code>NotLeaderForPartition</code> or brief timeouts, which they must retry through.</li>
+<li>Kafka <strong>version upgrades are one-way</strong>. Test clients on stage first.</li>
+<li>Changing the instance type or storage is also a rolling operation. Do it outside busy hours.</li>
+<li>Check <code>UnderReplicatedPartitions</code> is 0 <strong>before</strong> any change. Never start maintenance on a cluster that's already degraded.</li>
+</ul>
+<h2 id="8-monitoring-alerts-that-matter"><a class="header" href="#8-monitoring-alerts-that-matter">8. Monitoring: alerts that matter</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Metric</th><th>Alert when</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>OfflinePartitionsCount</code></td><td>&gt; 0</td><td>Partition has no leader: <strong>outage</strong></td></tr>
+<tr><td><code>UnderReplicatedPartitions</code></td><td>&gt; 0 for 5+ min</td><td>Copies are behind; durability at risk</td></tr>
+<tr><td><code>ActiveControllerCount</code></td><td>≠ 1 (cluster sum)</td><td>Controller problem</td></tr>
+<tr><td><code>KafkaDataLogsDiskUsed</code></td><td>&gt; 70%</td><td>Disk filling up</td></tr>
+<tr><td><code>CpuUser + CpuSystem</code></td><td>&gt; 60%</td><td>Not enough headroom for maintenance</td></tr>
+<tr><td><code>MaxOffsetLag</code> / <code>EstimatedMaxTimeLag</code></td><td>Above your SLO</td><td>Consumers are falling behind</td></tr>
+<tr><td>Client errors / throttling</td><td>Any sustained</td><td>Quotas or auth problems</td></tr>
+</tbody></table>
+</div>
+<ul>
+<li>Set the monitoring level to at least <code>PER_TOPIC_PER_BROKER</code> (consumer lag needs per-group metrics).</li>
+<li>Or turn on <strong>open monitoring</strong>: Prometheus JMX and node exporters on each broker.</li>
+</ul>
+<h2 id="9-cost"><a class="header" href="#9-cost">9. Cost</a></h2>
+<ul>
+<li>You pay for broker hours, storage (GB-month, never shrinks) and data transfer.</li>
+<li><strong>Replication between brokers in different AZs is free</strong> inside MSK. <strong>Client ↔ broker traffic across AZs is billed.</strong>
+<ul>
+<li>Set <code>client.rack</code> = the consumer's AZ ID, plus <code>replica.selector.class=RackAwareReplicaSelector</code> on the cluster, so consumers read from the replica <strong>in their own AZ</strong>.</li>
+</ul>
+</li>
+<li>Unused topics and partitions still cost disk and push you toward the partition limit, so clean them up.</li>
+</ul>
+<h2 id="10-kafka-connect--debezium-specifics"><a class="header" href="#10-kafka-connect--debezium-specifics">10. Kafka Connect / Debezium specifics</a></h2>
+<ul>
+<li>Connect keeps its state in 3 internal topics: <code>config</code>, <code>offset</code> and <code>status</code>.
+<ul>
+<li>They must have <strong>RF=3</strong> and <code>cleanup.policy=compact</code>.</li>
+<li><code>config</code> must have <strong>1 partition</strong>.</li>
+</ul>
+</li>
+<li>If the offset topic is lost or reset, the connector replays the <strong>whole</strong> source or skips data.</li>
+<li>On MSK with <code>auto.create.topics.enable=false</code>, create those topics yourself, or let Connect create them with explicit <code>*.replication.factor</code> settings.</li>
+</ul>
+<h2 id="11-quick-checklist"><a class="header" href="#11-quick-checklist">11. Quick checklist</a></h2>
+<ul>
+<li><input disabled="" type="checkbox"/>
+3 AZs, broker count a multiple of 3</li>
+<li><input disabled="" type="checkbox"/>
+RF=3, <code>min.insync.replicas=2</code>, auto-create off</li>
+<li><input disabled="" type="checkbox"/>
+Storage auto-scaling + disk alert</li>
+<li><input disabled="" type="checkbox"/>
+Producers: <code>acks=all</code>, idempotence, retries</li>
+<li><input disabled="" type="checkbox"/>
+Consumers: idempotent, commit after processing, dead-letter topic, lag alert</li>
+<li><input disabled="" type="checkbox"/>
+Every broker reachable on the right auth port</li>
+<li><input disabled="" type="checkbox"/>
+Alerts: offline partitions, under-replicated partitions, controller, disk, CPU, lag</li>
+<li><input disabled="" type="checkbox"/>
+<code>client.rack</code> for AZ-local reads</li>
+<li><input disabled="" type="checkbox"/>
+Retention set per topic; unused topics cleaned up</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../aws/msk/msk-internals.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../../CICD/CICD.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../aws/msk/msk-internals.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../../CICD/CICD.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr.min.js"></script>
+        <script src="../../mark.min.js"></script>
+        <script src="../../searcher.js"></script>
+
+        <script src="../../clipboard.min.js"></script>
+        <script src="../../highlight.js"></script>
+        <script src="../../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>
