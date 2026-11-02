@@ -82,10 +82,37 @@ Why `min.insync=2` and not 3? With 3, losing **one** broker (which happens durin
 
 ## 6. Retention and compaction
 
-- Kafka is **not a queue**: reading doesn't delete anything.
-- `cleanup.policy=delete`: whole segments are deleted after `retention.ms` (default 7 days) or once `retention.bytes` is exceeded.
-- `cleanup.policy=compact`: keeps only the **latest value per key**, like a table. A message with a null value (a **tombstone**) deletes the key. Used for `__consumer_offsets`, Kafka Connect internal topics, and CDC state.
-- **Tiered storage** (MSK provisioned): old segments move to cheaper AWS-managed storage, so EBS only holds the recent data.
+Kafka is **not a queue**: reading a message doesn't delete it. Data is removed only by the topic's **cleanup policy**.
+
+### 6a. `cleanup.policy=delete` (default): throw away old pages
+
+> 🧒 The class notebook is really a stack of small booklets. You always write in the newest booklet. Every week the janitor throws away any booklet whose **last** page is more than 7 days old, **even if nobody read it**.
+
+![Retention animation](./msk-retention-anim.svg)
+
+- A partition's log on disk is a chain of **segment files**. Only the newest one, the **active** segment, is written to.
+- A segment **rolls** (closes, and a new active one starts) at `segment.bytes` (default 1 GB) or `segment.ms` (default 7 days).
+- A closed segment is deleted once its **newest** message is older than `retention.ms` (default 7 days), or when the partition exceeds `retention.bytes`.
+- Deletion works on **whole segments**, so data can live a little longer than `retention.ms`. On a quiet topic the active segment only rolls at `segment.ms`, which delays deletion further.
+- A consumer more than 7 days behind **loses messages**. It restarts from the earliest or latest offset depending on `auto.offset.reset`.
+
+### 6b. `cleanup.policy=compact`: keep only the latest value per key
+
+> 🧒 Like a phone book. If Asha changes her number 3 times, the phone book only keeps her **newest** number. If Asha moves away, you write "Asha = nothing" (a **tombstone**), and later she's removed completely.
+
+![Compaction animation](./msk-compaction-anim.svg)
+
+- A background **log cleaner** thread rewrites closed segments, keeping only the **latest record per key**.
+- Survivors **keep their original offsets**, so gaps in offsets are normal.
+- **Tombstone** = a record with a `null` value. It deletes the key, and is itself removed after `delete.retention.ms` (default 1 day), which gives slow readers time to see the delete.
+- The active segment is never compacted. `min.cleanable.dirty.ratio` and `min.compaction.lag.ms` control **when** cleaning runs, so duplicates may stay around for a while. Consumers must handle that.
+- Used by `__consumer_offsets`, the Kafka Connect / Debezium `config`, `offset` and `status` topics, and "current state" topics (latest balance or status per ID).
+- `cleanup.policy=compact,delete`: compaction **plus** a time limit.
+
+### 6c. Tiered storage
+
+- MSK provisioned clusters can move old closed segments to cheaper AWS-managed storage (`remote.storage.enable=true`), so EBS only holds recent data.
+- Consumers read old data transparently, just a little slower.
 
 ## 7. Write and read path summary
 
