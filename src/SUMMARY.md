@@ -42,6 +42,9 @@
         - [Aurora Quorum (6/4/3)](./aws/aurora/aurora-quorum.md)
         - [Aurora Global Database](./aws/aurora/aurora-global.md)
         - [Aurora RTO & RPO](./aws/aurora/aurora-rto-rpo.md)
+    - [MSK: Managed Kafka](./aws/msk/msk.md)
+        - [MSK Internals](./aws/msk/msk-internals.md)
+        - [MSK: Operating It Well](./aws/msk/msk-operations.md)
 
 - [TEST](./CICD/CICD.md)
 
