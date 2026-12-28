@@ -1,0 +1,103 @@
+/* Portfolio look for mdBook: matches ramdevcm.github.io
+   Light = near-white with violet-ink, Night = the same idea after dark. Accent is signal orange. */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root{
+  --acc:#ff6b3d;
+  --deep:#18122b;
+  --sans:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+  --mono-font:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --code-font-size:0.86em;
+  --content-max-width:780px;
+  --sidebar-target-width:300px;
+}
+
+/* ---------- Light (also Rust) ---------- */
+.light,.rust,html:not(.js){
+  --bg:#fcfcfb;--fg:#17151c;
+  --sidebar-bg:#18122b;--sidebar-fg:#d9d3e8;--sidebar-non-existant:#6f6590;
+  --sidebar-active:#ff6b3d;--sidebar-spacer:#2f2648;
+  --scrollbar:#c9c3d6;--icons:#5d5868;--icons-hover:#17151c;
+  --links:#d9461b;--inline-code-color:#3b2a66;
+  --theme-popup-bg:#ffffff;--theme-popup-border:#e7e4ec;--theme-hover:#f3f0f8;
+  --quote-bg:#f6f4f9;--quote-border:#ff6b3d;--warning-border:#ff6b3d;
+  --table-border-color:#e7e4ec;--table-header-bg:#f1eef7;--table-alternate-bg:#faf9fc;
+  --searchbar-border-color:#e7e4ec;--searchbar-bg:#ffffff;--searchbar-fg:#17151c;--searchbar-shadow-color:#e7e4ec;
+  --searchresults-header-fg:#5d5868;--searchresults-border-color:#e7e4ec;--searchresults-li-bg:#f6f4f9;--search-mark-bg:#ffd6c7;
+  --color-scheme:light;
+  --soft:#5d5868;--line:#e7e4ec;--panel:#ffffff;--code-bg:#f4f2f8;
+  --footnote-highlight:#ff6b3d;--overlay-bg:rgba(24,18,43,.35);
+}
+
+/* ---------- Night (Coal, Navy, Ayu) ---------- */
+.coal,.navy,.ayu{
+  --bg:#0f0c18;--fg:#e9e5f2;
+  --sidebar-bg:#140f22;--sidebar-fg:#bdb3d9;--sidebar-non-existant:#5a4c80;
+  --sidebar-active:#ff7a50;--sidebar-spacer:#2a2340;
+  --scrollbar:#3f3360;--icons:#a89cc8;--icons-hover:#ffffff;
+  --links:#ff7a50;--inline-code-color:#e6e1f0;
+  --theme-popup-bg:#171226;--theme-popup-border:#2a2340;--theme-hover:#221a38;
+  --quote-bg:#171226;--quote-border:#ff7a50;--warning-border:#ff7a50;
+  --table-border-color:#2a2340;--table-header-bg:#221a38;--table-alternate-bg:#130f20;
+  --searchbar-border-color:#2a2340;--searchbar-bg:#171226;--searchbar-fg:#e9e5f2;--searchbar-shadow-color:#000;
+  --searchresults-header-fg:#a89cc8;--searchresults-border-color:#2a2340;--searchresults-li-bg:#171226;--search-mark-bg:#7a3320;
+  --color-scheme:dark;
+  --soft:#aaa3bb;--line:#2a2340;--panel:#171226;--code-bg:#171226;
+  --footnote-highlight:#ff7a50;--overlay-bg:rgba(0,0,0,.5);
+}
+
+/* ---------- Type ---------- */
+html{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{font-size:1.7rem;line-height:1.65}
+code,pre,kbd,.hljs{font-family:var(--mono-font)!important}
+.content main{padding-bottom:64px}
+.content h1,.content h2,.content h3,.content h4{font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.content h1{font-size:2.3em;margin-top:.6em}
+.content h2{font-size:1.6em;margin-top:1.8em;padding-top:.8em;border-top:1px solid var(--line)}
+.content h3{font-size:1.25em}
+.content a:link,.content a:visited{color:var(--links);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--links) 35%,transparent)}
+.content a:hover{border-bottom-color:var(--links)}
+.content h1 a,.content h2 a,.content h3 a,.content h4 a{border:0!important;color:inherit!important}
+.content p,.content li{color:var(--fg)}
+.content img{border-radius:12px}
+
+/* ---------- Code ---------- */
+:not(pre)>code{background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:.1em .4em}
+pre{border-radius:12px;border:1px solid var(--line)}
+pre>code,.hljs{background:var(--code-bg)!important;border-radius:12px}
+
+/* ---------- Quotes, tables ---------- */
+blockquote{border:0;border-left:3px solid var(--quote-border);border-radius:0 10px 10px 0;padding:.6em 1.2em;margin:1.4em 0}
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table thead td,table thead th{font-weight:600}
+
+/* ---------- Sidebar: violet-ink panel like the portfolio's dark bands ---------- */
+.sidebar{font-size:1.5rem}
+.sidebar .sidebar-scrollbox{padding:18px 14px}
+.sidebar .chapter li.part-title{color:var(--sidebar-fg);opacity:.6;font:500 1.25rem var(--mono-font);margin:22px 0 8px 6px}
+.sidebar .chapter li.chapter-item{line-height:1.45;margin-top:.35em}
+.sidebar .chapter li a{border-radius:8px;padding:3px 8px;color:var(--sidebar-fg)}
+.sidebar .chapter li a:hover{background:color-mix(in srgb,var(--sidebar-fg) 10%,transparent);color:#fff}
+.sidebar .chapter li a.active{color:var(--sidebar-active);background:color-mix(in srgb,var(--sidebar-active) 14%,transparent);font-weight:600}
+.sidebar .chapter li a strong{color:inherit;opacity:.55;font-weight:500}
+.sidebar .spacer{background:var(--sidebar-spacer)}
+
+/* ---------- Top bar ---------- */
+#menu-bar,#menu-bar.bordered{border-bottom:1px solid var(--line)!important;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px)}
+.menu-title{font-weight:600;letter-spacing:-.01em}
+.home-link{display:inline-flex;align-items:center;gap:6px;margin:0 6px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);font:500 1.35rem var(--sans);color:var(--fg)!important;text-decoration:none;white-space:nowrap}
+.home-link:hover{background:var(--acc);border-color:var(--acc);color:#1a0f08!important}
+.home-link i{width:18px;height:18px;border-radius:5px;background:var(--deep);color:var(--acc);display:grid;place-items:center;font:500 8px var(--mono-font);font-style:normal}
+@media(max-width:520px){.home-link span{display:none}}
+
+/* ---------- Prev/next ---------- */
+.nav-chapters{border-radius:12px;margin:4px}
+.nav-chapters:hover{background:var(--theme-hover)}
+.mobile-nav-chapters{border-radius:999px;background:var(--theme-hover)}
+
+/* ---------- Search ---------- */
+#searchbar{border-radius:999px;padding:10px 18px;font-family:var(--sans)}
+#searchresults mark{border-radius:3px}
+
+/* ---------- Theme picker ---------- */
+.theme-popup{border-radius:12px;overflow:hidden}

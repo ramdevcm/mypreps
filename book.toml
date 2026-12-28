@@ -2,9 +2,14 @@
 authors = ["ramdevcm"]
 language = "en"
 src = "src"
-title = "myprep"
+title = "My Preps"
+description = "SRE and DevOps interview preparation notes by Ramdev C M: operating systems, Linux, networking, Kubernetes and AWS."
 
 [output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+additional-css = ["theme/portfolio.css"]
+additional-js = ["theme/portfolio.js"]
 mathjax-support = true
 site-url = "/mypreps/"
 git-repository-url = "https://github.com/ramdevcm/mypreps"
