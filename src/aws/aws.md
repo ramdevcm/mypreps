@@ -1,4 +1,4 @@
-# AWS ☁️
+# AWS
 
 How core AWS storage services work behind the scenes: what physically happens to your bytes, and what that means when you design systems on top of them.
 

@@ -1,4 +1,4 @@
-# OPERATING SYSTEM
+# Operating Systems
 
 An Operating System is a program that manages a computer's hardware. It also provides a basis for application programs and acts as an intermediary between computer user and computer hardware.
 
